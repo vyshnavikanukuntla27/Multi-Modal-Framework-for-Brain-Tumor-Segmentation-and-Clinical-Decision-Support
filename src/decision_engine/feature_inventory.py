@@ -1,0 +1,157 @@
+﻿"""
+Definitive Reliability Feature Inventory.
+Resolves terminology conflicts and provides standardized feature definitions, ranges,
+and normalization functions for the Adaptive Decision Engine.
+"""
+
+from typing import Dict, List, Any
+import numpy as np
+import pandas as pd
+
+
+FEATURE_INVENTORY = [
+    {
+        "feature_id": "F01",
+        "name": "fg_confidence",
+        "category": "Uncertainty & Confidence",
+        "definition": "Mean predicted class probability across foreground voxels",
+        "input": "Softmax probabilities & predicted mask",
+        "raw_range": "[0.25, 1.0]",
+        "normalized_range": "[0.0, 1.0]",
+        "used_in_engine": "YES",
+    },
+    {
+        "feature_id": "F02",
+        "name": "fg_entropy",
+        "category": "Uncertainty & Confidence",
+        "definition": "Mean Shannon entropy across predicted tumor voxels",
+        "input": "Class probabilities (4 channels)",
+        "raw_range": "[0.0, 1.386]",
+        "normalized_range": "[0.0, 1.0]",
+        "used_in_engine": "YES",
+    },
+    {
+        "feature_id": "F03",
+        "name": "fg_margin",
+        "category": "Uncertainty & Confidence",
+        "definition": "Mean difference between top-1 and top-2 class probabilities in tumor",
+        "input": "Sorted class probabilities",
+        "raw_range": "[0.0, 1.0]",
+        "normalized_range": "[0.0, 1.0]",
+        "used_in_engine": "YES",
+    },
+    {
+        "feature_id": "F04",
+        "name": "boundary_entropy",
+        "category": "Uncertainty & Confidence",
+        "definition": "Mean predictive entropy along 2-pixel band of predicted tumor boundary",
+        "input": "Entropy map & morphological contour",
+        "raw_range": "[0.0, 1.386]",
+        "normalized_range": "[0.0, 1.0]",
+        "used_in_engine": "YES",
+    },
+    {
+        "feature_id": "F05",
+        "name": "bgas_flair",
+        "category": "Boundary & Contrast",
+        "definition": "Boundary Gradient Alignment Score along FLAIR edge contours",
+        "input": "FLAIR modality & mask contour",
+        "raw_range": "[0.0, 1.0]",
+        "normalized_range": "[0.0, 1.0]",
+        "used_in_engine": "YES",
+    },
+    {
+        "feature_id": "F06",
+        "name": "bgas_t1ce",
+        "category": "Boundary & Contrast",
+        "definition": "Boundary Gradient Alignment Score along T1ce contrast edge contours",
+        "input": "T1ce modality & mask contour",
+        "raw_range": "[0.0, 1.0]",
+        "normalized_range": "[0.0, 1.0]",
+        "used_in_engine": "YES",
+    },
+    {
+        "feature_id": "F07",
+        "name": "mean_boundary_alignment",
+        "category": "Boundary & Contrast",
+        "definition": "Unweighted average of bgas_flair and bgas_t1ce",
+        "input": "bgas_flair, bgas_t1ce",
+        "raw_range": "[0.0, 1.0]",
+        "normalized_range": "[0.0, 1.0]",
+        "used_in_engine": "YES",
+    },
+    {
+        "feature_id": "F08",
+        "name": "compactness",
+        "category": "Geometry & Anatomy",
+        "definition": "Isoperimetric quotient: 4 * pi * Area / Perimeter^2",
+        "input": "Binary tumor mask",
+        "raw_range": "[0.0, 1.0]",
+        "normalized_range": "[0.0, 1.0]",
+        "used_in_engine": "YES",
+    },
+    {
+        "feature_id": "F09",
+        "name": "num_components",
+        "category": "Geometry & Anatomy",
+        "definition": "Count of connected tumor components (converted to fragmentation penalty)",
+        "input": "Connected component labeling",
+        "raw_range": "[0, inf)",
+        "normalized_range": "[0.0, 0.40]",
+        "used_in_engine": "YES",
+    },
+    {
+        "feature_id": "F10",
+        "name": "anatomical_consistency",
+        "category": "Geometry & Anatomy",
+        "definition": "Fraction of Enhancing Tumor contiguous to or nested within Tumor Core/Edema",
+        "input": "Multiclass label map",
+        "raw_range": "[0.0, 1.0]",
+        "normalized_range": "[0.0, 1.0]",
+        "used_in_engine": "YES",
+    },
+    {
+        "feature_id": "F11",
+        "name": "consensus_agreement",
+        "category": "Consensus & Ensemble",
+        "definition": "Dice overlap of candidate mask with soft multi-model ensemble consensus",
+        "input": "Candidate mask & ensemble consensus",
+        "raw_range": "[0.0, 1.0]",
+        "normalized_range": "[0.0, 1.0]",
+        "used_in_engine": "YES",
+    },
+    {
+        "feature_id": "I01",
+        "name": "largest_component_ratio",
+        "category": "Diagnostic Indicator",
+        "definition": "Proportion of tumor voxels in the single largest connected mass",
+        "input": "Connected component labeling",
+        "raw_range": "[0.0, 1.0]",
+        "normalized_range": "[0.0, 1.0]",
+        "used_in_engine": "NO",
+    },
+    {
+        "feature_id": "I02",
+        "name": "has_tumor",
+        "category": "Diagnostic Indicator",
+        "definition": "Binary indicator of whether foreground tumor voxels exist",
+        "input": "Predicted label map",
+        "raw_range": "{0, 1}",
+        "normalized_range": "{0, 1}",
+        "used_in_engine": "NO",
+    },
+    {
+        "feature_id": "I03",
+        "name": "mean_entropy_all",
+        "category": "Diagnostic Indicator",
+        "definition": "Global Shannon entropy across all voxels including background",
+        "input": "Entropy map",
+        "raw_range": "[0.0, 1.386]",
+        "normalized_range": "[0.0, 1.0]",
+        "used_in_engine": "NO",
+    },
+]
+
+
+def get_feature_inventory_df() -> pd.DataFrame:
+    return pd.DataFrame(FEATURE_INVENTORY)

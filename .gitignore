@@ -1,0 +1,34 @@
+# Virtual environments & Python cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Full multi-GB raw datasets & large .pth checkpoints (kept locally / mounted in Docker)
+BraTS2020_training_data/
+dataset2/
+dataset3/
+BraTS20 Training Metadata.csv
+checkpoints/*.pth
+
+# Large reference PDFs, PPTs, Word reports & local IDE/agent artifacts
+literature review/
+Neuro antigravity/
+.cursor/
+.vscode/
+.graphify/
+.graphifyignore
+GRAPHIFY_SETUP.md
+*.pptx
+*.docx
+TEAM 22*.pdf
+generate_final_pdf.py
+
+# Logs & OS clutter
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

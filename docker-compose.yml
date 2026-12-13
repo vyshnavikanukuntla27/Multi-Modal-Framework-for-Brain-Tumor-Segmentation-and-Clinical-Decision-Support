@@ -1,0 +1,18 @@
+services:
+  neurovision:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: neurovision-cds
+    ports:
+      - "8501:8501"
+    environment:
+      - PORT=8501
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    # Optional: mount your local checkpoints or full datasets without rebuilding
+    # volumes:
+    #   - ./checkpoints:/app/checkpoints:ro
+    #   - ./BraTS2020_training_data:/app/BraTS2020_training_data:ro
+    #   - ./dataset2:/app/dataset2:ro
+    #   - ./dataset3:/app/dataset3:ro

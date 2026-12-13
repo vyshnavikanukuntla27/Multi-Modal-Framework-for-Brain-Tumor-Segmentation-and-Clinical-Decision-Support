@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "swin_unet": 5,
+    "medsam": 7,
+    "vlm": 0
+  },
+  "percentages": {
+    "swin_unet": 41.67,
+    "medsam": 58.33,
+    "vlm": 0.0
+  }
+}

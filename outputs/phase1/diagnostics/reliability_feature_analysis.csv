@@ -1,0 +1,12 @@
+Feature_Name,Pearson_r,Pearson_p,Spearman_rho,Spearman_p,Mean_Value,Std_Value,Empirical_Assessment
+fg_confidence,0.3829,0.0,0.5036,0.0,0.9235,0.0463,Strong Positive Predictor (Higher value strongly indicates higher Dice)
+fg_margin,0.3549,0.0,0.4853,0.0,0.8521,0.0892,Strong Positive Predictor (Higher value strongly indicates higher Dice)
+anatomical_consistency,0.4521,0.0,0.4755,0.0,0.7917,0.2478,Strong Positive Predictor (Higher value strongly indicates higher Dice)
+consensus_agreement,0.2186,0.00014,0.3535,0.0,0.8531,0.2123,Strong Positive Predictor (Higher value strongly indicates higher Dice)
+bgas_flair,0.266,0.0,0.2841,0.0,0.3398,0.1327,Moderate Positive Predictor (Informative quality indicator)
+compactness,0.0819,0.15689,0.0567,0.32803,0.2126,0.085,Weak / Neutral Predictor (Useful as secondary regularizer)
+mean_boundary_alignment,-0.0209,0.7182,-0.0353,0.54194,0.2526,0.0959,Weak / Neutral Predictor (Useful as secondary regularizer)
+num_components,-0.1267,0.0282,-0.1328,0.02144,1.1567,0.6262,Weak / Neutral Predictor (Useful as secondary regularizer)
+bgas_t1ce,-0.3857,0.0,-0.4129,0.0,0.1653,0.1019,Negative Predictor (Higher value indicates lower Dice / failure mode)
+boundary_entropy,-0.4611,0.0,-0.4807,0.0,0.2631,0.1487,Negative Predictor (Higher value indicates lower Dice / failure mode)
+fg_entropy,-0.4157,0.0,-0.5281,0.0,0.1847,0.1043,Negative Predictor (Higher value indicates lower Dice / failure mode)

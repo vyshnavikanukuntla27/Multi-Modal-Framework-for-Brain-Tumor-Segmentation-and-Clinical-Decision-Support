@@ -1,0 +1,6 @@
+Configuration,Mean_Dice,Mean_IoU,Oracle_Selection_Accuracy_%,Weight_Conf,Weight_Bound,Weight_Anat,Weight_Agree
+Ablated_No_Consensus,0.7667,0.6964,59.72,0.35,0.4,0.25,0.0
+Full_Decision_Engine,0.7649,0.6943,59.72,0.25,0.35,0.25,0.15
+Ablated_No_Anatomy,0.7641,0.6935,58.33,0.35,0.45,0.0,0.2
+Ablated_No_Boundary,0.7637,0.6929,53.47,0.4,0.0,0.35,0.25
+Ablated_No_Entropy,0.7599,0.6892,59.72,0.0,0.5,0.3,0.2

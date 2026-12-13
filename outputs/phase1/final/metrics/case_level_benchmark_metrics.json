@@ -1,0 +1,74 @@
+[
+  {
+    "Method": "Fixed Best Baseline (Swin-UNet)",
+    "Mean_Dice": 0.7355,
+    "Mean_IoU": 0.6143,
+    "Dice_WT": 0.9127,
+    "Dice_TC": 0.8088,
+    "Dice_ET": 0.7698,
+    "Precision": 0.8942,
+    "Recall": 0.9346,
+    "F1_Score": 0.9127,
+    "HD95_Mean_px": 10.5673
+  },
+  {
+    "Method": "Swin-UNet (Alone)",
+    "Mean_Dice": 0.7355,
+    "Mean_IoU": 0.6143,
+    "Dice_WT": 0.9127,
+    "Dice_TC": 0.8088,
+    "Dice_ET": 0.7698,
+    "Precision": 0.8942,
+    "Recall": 0.9346,
+    "F1_Score": 0.9127,
+    "HD95_Mean_px": 10.5673
+  },
+  {
+    "Method": "MedSAM (Alone)",
+    "Mean_Dice": 0.4463,
+    "Mean_IoU": 0.3226,
+    "Dice_WT": 0.7627,
+    "Dice_TC": 0.6564,
+    "Dice_ET": 0.4826,
+    "Precision": 0.7643,
+    "Recall": 0.7618,
+    "F1_Score": 0.7627,
+    "HD95_Mean_px": 14.3931
+  },
+  {
+    "Method": "VLM (Alone)",
+    "Mean_Dice": 0.6951,
+    "Mean_IoU": 0.5692,
+    "Dice_WT": 0.8994,
+    "Dice_TC": 0.766,
+    "Dice_ET": 0.7214,
+    "Precision": 0.8707,
+    "Recall": 0.9339,
+    "F1_Score": 0.8994,
+    "HD95_Mean_px": 10.6061
+  },
+  {
+    "Method": "Case-wise Adaptive Decision Engine (Ours)",
+    "Mean_Dice": 0.7355,
+    "Mean_IoU": 0.6143,
+    "Dice_WT": 0.9127,
+    "Dice_TC": 0.8088,
+    "Dice_ET": 0.7698,
+    "Precision": 0.8942,
+    "Recall": 0.9346,
+    "F1_Score": 0.9127,
+    "HD95_Mean_px": 10.5673
+  },
+  {
+    "Method": "Case Oracle (Theoretical Upper Bound)",
+    "Mean_Dice": 0.7355,
+    "Mean_IoU": 0.6143,
+    "Dice_WT": 0.9127,
+    "Dice_TC": 0.8088,
+    "Dice_ET": 0.7698,
+    "Precision": 0.8942,
+    "Recall": 0.9346,
+    "F1_Score": 0.9127,
+    "HD95_Mean_px": 10.5673
+  }
+]

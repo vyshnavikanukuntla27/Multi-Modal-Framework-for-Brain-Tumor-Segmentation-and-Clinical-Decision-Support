@@ -1,0 +1,23 @@
+.git
+.venv
+__pycache__
+*.py[cod]
+BraTS2020_training_data
+dataset2
+dataset3
+literature review
+Neuro antigravity
+NeuroVision_Paper_Images
+.cursor
+.vscode
+.graphify
+.graphifyignore
+GRAPHIFY_SETUP.md
+*.pptx
+*.docx
+*.pdf
+*.tex
+*.log
+BraTS20 Training Metadata.csv
+generate_final_pdf.py
+sample_visualization.png

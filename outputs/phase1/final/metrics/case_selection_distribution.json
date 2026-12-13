@@ -1,0 +1,27 @@
+{
+  "case_selection_counts": {
+    "swin_unet": 4,
+    "medsam": 0,
+    "vlm": 0
+  },
+  "case_selection_percentages": {
+    "swin_unet": 100.0,
+    "medsam": 0.0,
+    "vlm": 0.0
+  },
+  "case_oracle_counts": {
+    "swin_unet": 4,
+    "medsam": 0,
+    "vlm": 0
+  },
+  "slice_selection_counts": {
+    "swin_unet": 87,
+    "medsam": 10,
+    "vlm": 47
+  },
+  "slice_selection_percentages": {
+    "swin_unet": 60.42,
+    "medsam": 6.94,
+    "vlm": 32.64
+  }
+}

@@ -1,0 +1,6 @@
+Method,Mean_Dice,Mean_IoU,Dice_WT,Dice_TC,Dice_ET,Precision,Recall,F1_Score
+Swin-UNet (Slice Alone),0.77,0.6979,0.8483,0.8223,0.8216,0.8201,0.8997,0.8483
+MedSAM (Slice Alone),0.5846,0.5192,0.6823,0.6978,0.6266,0.7089,0.7347,0.6823
+VLM (Slice Alone),0.7362,0.6629,0.8204,0.8024,0.796,0.7886,0.8951,0.8204
+Slice-wise Adaptive Decision Engine,0.7648,0.6942,0.8202,0.8303,0.8201,0.7958,0.8584,0.8202
+Slice Oracle (Theoretical Slice Bound),0.8,0.7281,0.8398,0.8512,0.8323,0.8112,0.8924,0.8398
